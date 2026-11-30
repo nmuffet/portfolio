@@ -1,0 +1,78 @@
+<style>
+.surveillance-hero {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 1rem 2rem;
+}
+
+.surveillance-controls {
+  text-align: center;
+}
+
+.surveillance-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: center;
+}
+
+.surveillance-btn {
+  font: inherit;
+  font-size: .875rem;
+  color: #111;
+  background: transparent;
+  border: 2px solid #111;
+  padding: .5rem 1rem;
+  cursor: pointer;
+}
+
+.surveillance-btn:hover,
+.surveillance-btn:focus {
+  color: #fff;
+  background: #111;
+}
+
+#surveillance-canvas canvas {
+  display: block;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .08);
+}
+</style>
+
+<div class="surveillance-hero">
+  <div id="surveillance-canvas"></div>
+</div>
+
+<div class="surveillance-controls s-pad sans-serif">
+  <input type="file" id="cookie-file" accept=".json,application/json" class="dn">
+  <div class="surveillance-buttons">
+    <label for="cookie-file" class="surveillance-btn">Upload cookies (.json)</label>
+    <button type="button" id="cookie-save" class="surveillance-btn">Save poster</button>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.2/lib/p5.min.js"></script>
+<script src="{{ '/js/surveillance/sketch.js' | relative_url }}"></script>
+
+<script>
+(function () {
+  var input = document.getElementById('cookie-file');
+  var status = document.getElementById('cookie-status');
+
+  input.addEventListener('change', function () {
+    var file = input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var error = window.loadUserCookies(String(reader.result));
+      status.textContent = error || 'Showing the poster for ' + file.name + '.';
+      input.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('cookie-save').addEventListener('click', function () {
+    window.savePoster();
+  });
+})();
+</script>
