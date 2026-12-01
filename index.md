@@ -32,6 +32,7 @@ philosophy: |
 projects:
     - posture
     - cleveland-clinic-lri
+    - surveillance
     - language-patterns
     - cleveland-clinic-innovations
     - mode

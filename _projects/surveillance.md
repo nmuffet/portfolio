@@ -1,11 +1,11 @@
 ---
 layout: surveillance
-title: Indifference Posters
+title: '“Indifference” — Dynamic Poster Designs for Social Advocacy'
 class: project
 slug: surveillance
 permalink: /surveillance/
 cover: 
-    path: /assets/images/language-patterns/cover.jpg
+    path: /assets/images/indifference/indifference.jpg
     alt:
     class:
   
@@ -14,6 +14,7 @@ categories: project
 tags:
     - Development
     - Information
+    - Print
    
 ---
 ## View Your Poster
