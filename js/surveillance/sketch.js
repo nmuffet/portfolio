@@ -165,20 +165,26 @@ function savePoster() {
   redraw();
 }
 
-// Sizes the canvas to a whole number of device pixels (just under window
-// height) and renders at 2x that, so the browser's downscale is an exact 2:1
-// and small type stays crisp. Runs once; no resize handling is needed.
+// Render at 2x the displayed device-pixel height to keep small type crisp.
 function applyDisplaySize() {
-  const el = document.querySelector('canvas');
+  const host = document.getElementById('surveillance-canvas');
+  const el = host.querySelector('canvas');
   const dpr = window.devicePixelRatio || 1;
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  let devH = Math.floor((window.innerHeight - 10 * rem) * dpr);
-  devH = Math.max(200, devH - (devH % 2));
+  const heightLimit = Math.max(200, (window.innerHeight - 10 * rem) * dpr);
+  const widthLimit = host.clientWidth * dpr * canvasHeight / canvasWidth;
+  let devH = Math.floor(Math.min(heightLimit, widthLimit));
+  devH = Math.max(2, devH - (devH % 2));
   const devW = Math.round(devH * canvasWidth / canvasHeight);
   displayDensity = 2 * devH / canvasHeight;
   pixelDensity(displayDensity);
   el.style.setProperty('height', devH / dpr + 'px', 'important');
   el.style.setProperty('width', devW / dpr + 'px', 'important');
+}
+
+function windowResized() {
+  applyDisplaySize();
+  redraw();
 }
 
 function keyPressed() {
