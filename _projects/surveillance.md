@@ -17,8 +17,15 @@ tags:
     - Print
    
 ---
-## View Your Poster
-Upload your browser’s full cookie data as a .JSON file. Chrome-based browser users can easily export their data with the [Get cookies.txt extension.](https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc) 
+## How to View Your Poster
+Upload your browser’s full cookie data as a .JSON file. Chrome-based browser users can easily export their data with the [Get cookies.txt extension](https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc).
+
+<div class="pb0 pb5-ns img-container">
+
+        <div class="flex">
+            <img src="/assets/images/indifference/instructions.gif" alt="How to download cookies" class="mt2 mw6-ns mw5">
+        </div>
+</div>
 
 ## Project Overview
 This work calls attention to our failure to safeguard privacy as a human right in the digital era. Although we are often given the choice to retain our data through terms of use and privacy policies, for most, it is impossible to participate in daily life while doing so. 

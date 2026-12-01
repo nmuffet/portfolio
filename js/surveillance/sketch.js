@@ -129,15 +129,9 @@ function preload() {
   cookieData = loadJSON(ASSET_BASE + 'default-cookies.json');
   defaultCookieData = cookieData;
   let fontFiles = [
-    'OverusedGrotesk-Black.otf',
     'OverusedGrotesk-Bold.otf',
-    'OverusedGrotesk-Book.otf',
-    'OverusedGrotesk-ExtraBold.otf',
     'OverusedGrotesk-ExtraLight.otf',
-    'OverusedGrotesk-Light.otf',
-    'OverusedGrotesk-Medium.otf',
-    'OverusedGrotesk-Regular.otf',
-    'OverusedGrotesk-SemiBold.otf'
+    'OverusedGrotesk-Regular.otf'
   ];
   for (let file of fontFiles) {
     let name = file.replace('OverusedGrotesk-', '').replace('.otf', '').toLowerCase();
